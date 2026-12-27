@@ -78,6 +78,16 @@ final class LibraryStore: ObservableObject {
         playlists.append(p); persist()
     }
 
+    func add(_ track: Track, to playlist: Playlist) {
+        guard let i = playlists.firstIndex(where: { $0.id == playlist.id }) else { return }
+        if !playlists[i].trackIDs.contains(track.id) { playlists[i].trackIDs.append(track.id) }
+        if !isLiked(track) { liked.append(track) }
+        persist()
+    }
+    func tracks(in playlist: Playlist) -> [Track] {
+        let pool = localTracks + liked
+        return playlist.trackIDs.compactMap { id in pool.first { $0.id == id } }
+    }
     func attachMagnet(_ magnet: String, to track: Track) {
         magnets[track.matchKey] = magnet; persist()
     }
