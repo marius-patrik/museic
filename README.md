@@ -1,4 +1,4 @@
-# MediaPlayer (native iOS)
+# museic (native iOS)
 
 Proper phone app replacing the web space: real background playback,
 lock-screen controls, local library, catalogue search, YouTube auto-match.
@@ -38,5 +38,13 @@ Auto-match runs on search/play, results cached on device.
   (Xcode 27.3, unsigned). Simulator runtime on Mac is out of date vs Xcode
   (CoreSimulator mismatch) — device build is the verified path.
 - Copy already on Mac at `~/dev/media-player-app` for Xcode Run.
-- Not yet: app icon, free-stream providers port, torrent download engine,
-  artist/album pages, playlists playback UI.
+- Parity pass 2026-12-27: artist/album pages (Deezer top/albums/singles/
+  related, auto-match), free streams (Audius, Internet Archive, Radio
+  Browser, Podcasts, Openverse, Jamendo optional key — toggles in Settings),
+  synced lyrics (LRCLIB), queue (play next/add/reorder/remove/jump),
+  repeat off/all/one, swipe Like/Play Next/Queue, playlist detail + add-to,
+  video playback local/stream in Now Playing, app icon, display name museic.
+- Torrent engine: evaluated, deferred honestly (docs/TORRENT-EVAL.md);
+  magnet attach stored per entry, no index, no downloader redirect.
+- Still unverified on device: bg playback, lock screen, embed audio,
+  swipe feel — needs Xcode Run to iPhone.
