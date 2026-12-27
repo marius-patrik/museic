@@ -44,17 +44,45 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
         }
     }
 
-    /// Google search for this track — fallback when there's no YouTube
-    /// match (or no canonical page at all).
-    func webSearchURL() -> URL? {
+    /// Web search for this track — fallback when there's no YouTube
+    /// match (or no canonical page at all). Engine from Settings.
+    func webSearchURL(engine: SearchEngine = .current) -> URL? {
         let query = [artist, title]
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
             .joined(separator: " ")
         guard !query.isEmpty else { return nil }
-        var components = URLComponents(string: "https://www.google.com/search")
-        components?.queryItems = [URLQueryItem(name: "q", value: query)]
+        var components = URLComponents(string: engine.baseURL)
+        components?.queryItems = [URLQueryItem(name: engine.queryParameter, value: query)]
         return components?.url
+    }
+}
+
+/// Search engine for "Search on Web", chosen in Settings
+/// (@AppStorage "searchEngine", persisted in UserDefaults).
+enum SearchEngine: String, CaseIterable, Identifiable {
+    case google, duckduckgo, bing, youtube
+    var id: String { rawValue }
+    var label: String {
+        switch self {
+        case .google: return "Google"
+        case .duckduckgo: return "DuckDuckGo"
+        case .bing: return "Bing"
+        case .youtube: return "YouTube"
+        }
+    }
+    var baseURL: String {
+        switch self {
+        case .google: return "https://www.google.com/search"
+        case .duckduckgo: return "https://duckduckgo.com/"
+        case .bing: return "https://www.bing.com/search"
+        case .youtube: return "https://www.youtube.com/results"
+        }
+    }
+    var queryParameter: String { self == .youtube ? "search_query" : "q" }
+    /// Persisted choice, Google when unset/unknown.
+    static var current: SearchEngine {
+        SearchEngine(rawValue: UserDefaults.standard.string(forKey: "searchEngine") ?? "") ?? .google
     }
 }
 

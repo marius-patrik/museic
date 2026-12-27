@@ -256,6 +256,7 @@ struct SettingsView: View {
     @AppStorage("youtubeAPIKey") var youtubeKey = ""
     @AppStorage("accentName") var accentName = "red"
     @AppStorage("density") var density = 1
+    @AppStorage("searchEngine") var searchEngine = SearchEngine.google.rawValue
 
     var body: some View {
         NavigationStack {
@@ -269,6 +270,15 @@ struct SettingsView: View {
                     Picker("Density", selection: $density) {
                         Text("Compact").tag(0); Text("Regular").tag(1); Text("Comfortable").tag(2)
                     }
+                }
+                Section("Search on Web") {
+                    Picker("Search engine", selection: $searchEngine) {
+                        ForEach(SearchEngine.allCases) { engine in
+                            Text(engine.label).tag(engine.rawValue)
+                        }
+                    }
+                    Text("Used by Search on Web in track menus and Now Playing.")
+                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section("YouTube") {
                     SecureField("Data API key", text: $youtubeKey)
