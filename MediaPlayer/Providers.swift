@@ -198,7 +198,7 @@ extension Providers {
         return arr(dict(json)["data"]).map { d in
             var t = deezerTrack(d)
             if t.album.isEmpty { t.album = album.title }
-            if t.artworkURL == nil || t.artworkURL!.isEmpty { t.artworkURL = album.artworkworkURL }
+            if t.artworkURL == nil || t.artworkURL!.isEmpty { t.artworkURL = album.artworkURL }
             if t.artist.isEmpty { t.artist = album.artist }
             return t
         }
