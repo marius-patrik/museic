@@ -75,6 +75,11 @@ struct TrackRow: View {
                     Label("Open in Browser", systemImage: "safari")
                 }
             }
+            if let url = track.webSearchURL() {
+                Button { UIApplication.shared.open(url) } label: {
+                    Label("Search on Web", systemImage: "magnifyingglass")
+                }
+            }
             if track.isLocal {
                 Button(role: .destructive) { library.delete(track) } label: {
                     Label("Delete File", systemImage: "trash")
@@ -379,6 +384,12 @@ struct NowPlayingView: View {
                                 Image(systemName: "safari").foregroundStyle(.secondary)
                             }
                             .accessibilityLabel("Open in Browser")
+                        }
+                        if let url = track.webSearchURL() {
+                            Button { UIApplication.shared.open(url) } label: {
+                                Image(systemName: "magnifyingglass").foregroundStyle(.secondary)
+                            }
+                            .accessibilityLabel("Search on Web")
                         }
                     }
                     Spacer()

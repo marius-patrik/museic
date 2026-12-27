@@ -43,6 +43,19 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
         default: return nil
         }
     }
+
+    /// Google search for this track — fallback when there's no YouTube
+    /// match (or no canonical page at all).
+    func webSearchURL() -> URL? {
+        let query = [artist, title]
+            .map { $0.trimmingCharacters(in: .whitespaces) }
+            .filter { !$0.isEmpty }
+            .joined(separator: " ")
+        guard !query.isEmpty else { return nil }
+        var components = URLComponents(string: "https://www.google.com/search")
+        components?.queryItems = [URLQueryItem(name: "q", value: query)]
+        return components?.url
+    }
 }
 
 struct Playlist: Identifiable, Codable {
