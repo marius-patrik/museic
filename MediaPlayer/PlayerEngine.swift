@@ -12,7 +12,11 @@ final class PlayerEngine: ObservableObject {
     @Published var currentTime: Double = 0
     @Published var duration: Double = 0
     @Published var shuffle = false
-    @Published var repeatOne = false
+    @Published var repeatMode: RepeatMode = .off
+    var repeatOne: Bool { repeatMode == .one }
+    /// Exposed for AVPlayerLayer video rendering in Now Playing.
+    var avPlayer: AVPlayer { player }
+    var isVideoCurrent: Bool { current?.isVideo == true && youtubeTrack == nil }
     @Published var youtubeTrack: Track? = nil   // non-nil => embed mode
 
     private var player = AVPlayer()
@@ -52,6 +56,33 @@ final class PlayerEngine: ObservableObject {
     }
 
     func playOne(_ track: Track) { play([track]) }
+
+    func playNext(_ track: Track) {
+        if queue.isEmpty { playOne(track); return }
+        queue.insert(track, at: min(index + 1, queue.count))
+    }
+    func addToQueue(_ track: Track) {
+        if queue.isEmpty { playOne(track); return }
+        queue.append(track)
+    }
+    func removeFromQueue(at offsets: IndexSet) {
+        for i in offsets.sorted(by: >) where queue.indices.contains(i) && i != index {
+            queue.remove(at: i)
+            if i < index { index -= 1 }
+        }
+    }
+    func moveInQueue(from: IndexSet, to: Int) {
+        let currentID = current?.id
+        queue.move(fromOffsets: from, toOffset: to)
+        if let currentID, let i = queue.firstIndex(where: { $0.id == currentID }) { index = i }
+    }
+    func jump(to i: Int) {
+        guard queue.indices.contains(i) else { return }
+        index = i; startCurrent()
+    }
+    func cycleRepeat() {
+        repeatMode = repeatMode == .off ? .all : repeatMode == .all ? .one : .off
+    }
 
     private func startCurrent() {
         guard let track = current else { return }
@@ -105,13 +136,17 @@ final class PlayerEngine: ObservableObject {
 
     private func advance(auto: Bool) {
         guard !queue.isEmpty else { return }
-        if auto && repeatOne { startCurrent(); return }
+        if auto && repeatMode == .one { startCurrent(); return }
         if shuffle && queue.count > 1 {
             var n = index
             while n == index { n = Int.random(in: 0..<queue.count) }
             index = n
+        } else if index + 1 < queue.count {
+            index += 1
+        } else if auto && repeatMode == .off {
+            isPlaying = false; updateNowPlaying(); return
         } else {
-            index = (index + 1) % queue.count
+            index = 0
         }
         startCurrent()
     }
