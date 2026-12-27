@@ -31,3 +31,12 @@ only meaningful on a real device.
 Settings → YouTube API key. Free key: console.cloud.google.com → project →
 enable YouTube Data API v3 → Credentials → API key → restrict to that API.
 Auto-match runs on search/play, results cached on device.
+
+## Status 2026-12-27
+
+- v0.1.0 builds: `xcodebuild -sdk iphoneos` BUILD SUCCEEDED on Mac
+  (Xcode 27.3, unsigned). Simulator runtime on Mac is out of date vs Xcode
+  (CoreSimulator mismatch) — device build is the verified path.
+- Copy already on Mac at `~/dev/media-player-app` for Xcode Run.
+- Not yet: app icon, free-stream providers port, torrent download engine,
+  artist/album pages, playlists playback UI.
