@@ -60,44 +60,68 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
     }
 
     /// Web search for this track — fallback when there's no YouTube
-    /// match (or no canonical page at all). Engine from Settings.
-    func webSearchURL(engine: SearchEngine = .current) -> URL? {
+    /// match (or no canonical page at all). Link from Settings.
+    func webSearchURL(template: String = WebSearch.currentTemplate) -> URL? {
         let query = [artist, title]
             .map { $0.trimmingCharacters(in: .whitespaces) }
             .filter { !$0.isEmpty }
             .joined(separator: " ")
         guard !query.isEmpty else { return nil }
-        var components = URLComponents(string: engine.baseURL)
-        components?.queryItems = [URLQueryItem(name: engine.queryParameter, value: query)]
-        return components?.url
+        return WebSearch.url(template: template, query: query)
     }
 }
 
-/// Search engine for "Search on Web", chosen in Settings
-/// (@AppStorage "searchEngine", persisted in UserDefaults).
-enum SearchEngine: String, CaseIterable, Identifiable {
-    case google, duckduckgo, bing, youtube
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .google: return "Google"
-        case .duckduckgo: return "DuckDuckGo"
-        case .bing: return "Bing"
-        case .youtube: return "YouTube"
+/// Custom search-engine link for "Search on Web", set in Settings
+/// (@AppStorage "searchEngineURL", persisted in UserDefaults).
+///
+/// The link is a URL template: put `%s`, `{query}` or `{{query}}` where
+/// the search terms go, e.g. `https://www.google.com/search?q=%s`.
+/// With no placeholder the terms are appended as a `q` parameter
+/// (`https://example.com/search` → `…/search?q=…`, a trailing `?q=`
+/// or `&q=` just gets the terms appended). A missing scheme is treated
+/// as `https://`.
+enum WebSearch {
+    static let defaultTemplate = "https://www.google.com/search?q=%s"
+
+    /// Persisted link. Falls back to the old preset choice (migrated to
+    /// its template) when no custom link has been saved yet.
+    static var currentTemplate: String {
+        let saved = UserDefaults.standard.string(forKey: "searchEngineURL")?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        if !saved.isEmpty { return saved }
+        switch UserDefaults.standard.string(forKey: "searchEngine") {
+        case "duckduckgo": return "https://duckduckgo.com/?q=%s"
+        case "bing": return "https://www.bing.com/search?q=%s"
+        case "youtube": return "https://www.youtube.com/results?search_query=%s"
+        default: return defaultTemplate
         }
     }
-    var baseURL: String {
-        switch self {
-        case .google: return "https://www.google.com/search"
-        case .duckduckgo: return "https://duckduckgo.com/"
-        case .bing: return "https://www.bing.com/search"
-        case .youtube: return "https://www.youtube.com/results"
+
+    static func url(template: String, query: String) -> URL? {
+        var link = template.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !link.isEmpty else { return nil }
+        if !link.contains("://") { link = "https://" + link }
+
+        let encoded = query.addingPercentEncoding(
+            withAllowedCharacters: .alphanumerics.union(CharacterSet(charactersIn: "-._~"))) ?? query
+        for placeholder in ["{{query}}", "{query}", "%s"] where link.contains(placeholder) {
+            link = link.replacingOccurrences(of: placeholder, with: encoded)
+            return validURL(link)
         }
+        if link.hasSuffix("=") || link.hasSuffix("/") && link.contains("?") {
+            return validURL(link + encoded)
+        }
+        let separator = link.contains("?") ? "&q=" : "?q="
+        return validURL(link + separator + encoded)
     }
-    var queryParameter: String { self == .youtube ? "search_query" : "q" }
-    /// Persisted choice, Google when unset/unknown.
-    static var current: SearchEngine {
-        SearchEngine(rawValue: UserDefaults.standard.string(forKey: "searchEngine") ?? "") ?? .google
+
+    /// A usable link needs a scheme and a host; anything else hides
+    /// "Search on Web" instead of opening a broken URL.
+    private static func validURL(_ string: String) -> URL? {
+        guard let url = URL(string: string),
+              let scheme = url.scheme, !scheme.isEmpty,
+              let host = url.host(), !host.isEmpty else { return nil }
+        return url
     }
 }
 

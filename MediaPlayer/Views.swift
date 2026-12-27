@@ -327,7 +327,7 @@ struct SettingsView: View {
     @AppStorage("youtubeAPIKey") var youtubeKey = ""
     @AppStorage("accentName") var accentName = "red"
     @AppStorage("density") var density = 1
-    @AppStorage("searchEngine") var searchEngine = SearchEngine.google.rawValue
+    @AppStorage("searchEngineURL") var searchEngineURL = ""
     @AppStorage("jamendoClientID") var jamendoID = ""
     @AppStorage("providerAudius") var pAudius = true
     @AppStorage("providerArchive") var pArchive = true
@@ -350,13 +350,19 @@ struct SettingsView: View {
                     }
                 }
                 Section("Search on Web") {
-                    Picker("Search engine", selection: $searchEngine) {
-                        ForEach(SearchEngine.allCases) { engine in
-                            Text(engine.label).tag(engine.rawValue)
-                        }
+                    TextField("Search engine link", text: $searchEngineURL,
+                              prompt: Text(WebSearch.defaultTemplate))
+                        .keyboardType(.URL)
+                        .textInputAutocapitalization(.never)
+                        .autocorrectionDisabled()
+                    if !searchEngineURL.trimmingCharacters(in: .whitespaces).isEmpty,
+                       WebSearch.url(template: searchEngineURL, query: "test") == nil {
+                        Text("That link doesn't look like a valid URL, so Search on Web is hidden until it's fixed.")
+                            .font(.footnote).foregroundStyle(.red)
+                    } else {
+                        Text("Used by Search on Web in track menus and Now Playing. Put %s or {query} where the search terms go, e.g. https://duckduckgo.com/?q=%s — without a placeholder the terms are added as ?q=…")
+                            .font(.footnote).foregroundStyle(.secondary)
                     }
-                    Text("Used by Search on Web in track menus and Now Playing.")
-                        .font(.footnote).foregroundStyle(.secondary)
                 }
                 Section("Free-stream providers") {
                     Toggle("Audius", isOn: $pAudius)
@@ -377,6 +383,12 @@ struct SettingsView: View {
             }
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .principal) { EmptyView() } }
+            .onAppear {
+                // First run after presets: show the migrated/default link.
+                if searchEngineURL.trimmingCharacters(in: .whitespaces).isEmpty {
+                    searchEngineURL = WebSearch.currentTemplate
+                }
+            }
         }
     }
 }
