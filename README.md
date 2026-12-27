@@ -1,0 +1,33 @@
+# MediaPlayer (native iOS)
+
+Proper phone app replacing the web space: real background playback,
+lock-screen controls, local library, catalogue search, YouTube auto-match.
+
+## Build / run (Mac)
+
+1. Copy this repo to the Mac (or clone once a remote exists — local-only for now).
+2. Open `MediaPlayer.xcodeproj` in Xcode.
+3. Signing & Capabilities: pick your personal team (free Apple ID works).
+4. Plug in iPhone, select it, Run (⌘R). Trust the developer cert on phone:
+   Settings → General → VPN & Device Management.
+
+Free Apple ID signing limits: app expires after 7 days (re-run from Xcode to
+refresh), max 3 sideloaded apps, no TestFlight/App Store. Paid developer
+account ($99/yr) removes expiry and enables TestFlight.
+
+Simulator: pick any iPhone simulator, Run. Background audio/lock screen
+only meaningful on a real device.
+
+## Background playback
+
+- Local files + direct streams: `AVAudioSession .playback` + `audio`
+  background mode + Now Playing / remote commands → plays locked/background.
+- YouTube embed: foreground only (YouTube/platform limit, honest label in UI).
+  Matched catalogue tracks play full via embed in-app; for gym/background,
+  attach a local file to the entry.
+
+## YouTube key
+
+Settings → YouTube API key. Free key: console.cloud.google.com → project →
+enable YouTube Data API v3 → Credentials → API key → restrict to that API.
+Auto-match runs on search/play, results cached on device.

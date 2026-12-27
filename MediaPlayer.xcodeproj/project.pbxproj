@@ -1,0 +1,79 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		7F819D4853C47DEB1897D090 /* MediaPlayerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5F1A2DD05C50AD70B3F21FD /* MediaPlayerApp.swift */; };
+		3D5CBF33EEC679C4D045DE47 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B4EFE066E4E15DF67EF08EE /* Models.swift */; };
+		0426667CF66957ED506FE4F7 /* PlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 83CBBEDA08A9643901F4890C /* PlayerEngine.swift */; };
+		F623CE13D665E907C01C4D00 /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6078FA9E2E8804E803FE5F13 /* LibraryStore.swift */; };
+		E51607F748D50BBEEF4CD8A5 /* Providers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AA91CED24E75D1E596E0A8C /* Providers.swift */; };
+		1D295CC13EE0592E9390836E /* YouTubeEmbedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6505170D3E2D2EC1714881E7 /* YouTubeEmbedView.swift */; };
+		73EB7D9C3820FE3A891E3D7C /* Views.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4AE0E69859FB7BC12ADAF7C /* Views.swift */; };
+		1952A01898073D1E561B9B4F /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (
+			7F819D4853C47DEB1897D090 /* MediaPlayerApp.swift in Sources */,
+			3D5CBF33EEC679C4D045DE47 /* Models.swift in Sources */,
+			0426667CF66957ED506FE4F7 /* PlayerEngine.swift in Sources */,
+			F623CE13D665E907C01C4D00 /* LibraryStore.swift in Sources */,
+			E51607F748D50BBEEF4CD8A5 /* Providers.swift in Sources */,
+			1D295CC13EE0592E9390836E /* YouTubeEmbedView.swift in Sources */,
+			73EB7D9C3820FE3A891E3D7C /* Views.swift in Sources */,
+		); runOnlyForDeploymentPostprocessing = 0; };
+		0666F0ACDEED38D4CD9084AD /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		00639C71BA1DBDE84DB84B3E /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A5F1A2DD05C50AD70B3F21FD /* MediaPlayerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaPlayerApp.swift; sourceTree = "<group>"; };
+		8B4EFE066E4E15DF67EF08EE /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		83CBBEDA08A9643901F4890C /* PlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerEngine.swift; sourceTree = "<group>"; };
+		6078FA9E2E8804E803FE5F13 /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
+		9AA91CED24E75D1E596E0A8C /* Providers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Providers.swift; sourceTree = "<group>"; };
+		6505170D3E2D2EC1714881E7 /* YouTubeEmbedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeEmbedView.swift; sourceTree = "<group>"; };
+		D4AE0E69859FB7BC12ADAF7C /* Views.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Views.swift; sourceTree = "<group>"; };
+		81CEA1B6F87D532DDE338C06 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		0B8FE8C58B23D2288819C897 /* MediaPlayer.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MediaPlayer.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		4E42F7DD43ECBFE104DE5861 /* MediaPlayer */ = {isa = PBXGroup; children = (
+			A5F1A2DD05C50AD70B3F21FD /* MediaPlayerApp.swift */,
+			8B4EFE066E4E15DF67EF08EE /* Models.swift */,
+			83CBBEDA08A9643901F4890C /* PlayerEngine.swift */,
+			6078FA9E2E8804E803FE5F13 /* LibraryStore.swift */,
+			9AA91CED24E75D1E596E0A8C /* Providers.swift */,
+			6505170D3E2D2EC1714881E7 /* YouTubeEmbedView.swift */,
+			D4AE0E69859FB7BC12ADAF7C /* Views.swift */,
+			81CEA1B6F87D532DDE338C06 /* Info.plist */,
+		); path = MediaPlayer; sourceTree = "<group>"; };
+		235EC52392B77977539CF78B /* Products */ = {isa = PBXGroup; children = (0B8FE8C58B23D2288819C897 /* MediaPlayer.app */,); name = Products; sourceTree = "<group>"; };
+		B351BB9B0AF6E4FC67874967 = {isa = PBXGroup; children = (4E42F7DD43ECBFE104DE5861 /* MediaPlayer */, 235EC52392B77977539CF78B /* Products */,); sourceTree = "<group>"; };
+		058DE92451763E137316DF3A /* MediaPlayer */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD5B959833E219C36151D647;
+			buildPhases = (1952A01898073D1E561B9B4F /* Sources */, 0666F0ACDEED38D4CD9084AD /* Frameworks */, 00639C71BA1DBDE84DB84B3E /* Resources */,);
+			buildRules = ();
+			dependencies = ();
+			name = MediaPlayer;
+			productName = MediaPlayer;
+			productReference = 0B8FE8C58B23D2288819C897 /* MediaPlayer.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4DC844ABCCFC0D132D087C1C /* Project object */ = {
+			isa = PBXProject;
+			attributes = { BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 1600; LastUpgradeCheck = 1600; TargetAttributes = { 058DE92451763E137316DF3A = { CreatedOnToolsVersion = 16.0; }; }; };
+			buildConfigurationList = 2CA666E9AB7FD185F98B8152;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (en, Base,);
+			mainGroup = B351BB9B0AF6E4FC67874967;
+			productRefGroup = 235EC52392B77977539CF78B /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (058DE92451763E137316DF3A /* MediaPlayer */,);
+		};
+		95687AFB5D9A2A9FA39038F9 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO, IPHONEOS_DEPLOYMENT_TARGET = 17.0, SWIFT_VERSION = 5.0, TARGETED_DEVICE_FAMILY = "1,2" }; name = Debug; };
+		18D210029CBC7CD338B855CD /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ALWAYS_SEARCH_USER_PATHS = NO, IPHONEOS_DEPLOYMENT_TARGET = 17.0, SWIFT_VERSION = 5.0, TARGETED_DEVICE_FAMILY = "1,2" }; name = Release; };
+		3017D911EFCEB27D1DE6A92B /* Debug */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES, CODE_SIGN_STYLE = Automatic, CURRENT_PROJECT_VERSION = 1, GENERATE_INFOPLIST_FILE = NO, INFOPLIST_FILE = MediaPlayer/Info.plist, LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks", MARKETING_VERSION = 0.1.0, PRODUCT_BUNDLE_IDENTIFIER = com.patrik.mediaplayer, PRODUCT_NAME = "$(TARGET_NAME)", SWIFT_EMIT_LOC_STRINGS = YES, SWIFT_VERSION = 5.0, TARGETED_DEVICE_FAMILY = "1,2" }; name = Debug; };
+		822050D9AE3C47F54BEE71B8 /* Release */ = {isa = XCBuildConfiguration; buildSettings = { ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES, CODE_SIGN_STYLE = Automatic, CURRENT_PROJECT_VERSION = 1, GENERATE_INFOPLIST_FILE = NO, INFOPLIST_FILE = MediaPlayer/Info.plist, LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks", MARKETING_VERSION = 0.1.0, PRODUCT_BUNDLE_IDENTIFIER = com.patrik.mediaplayer, PRODUCT_NAME = "$(TARGET_NAME)", SWIFT_EMIT_LOC_STRINGS = YES, SWIFT_VERSION = 5.0, TARGETED_DEVICE_FAMILY = "1,2" }; name = Release; };
+		2CA666E9AB7FD185F98B8152 = {isa = XCConfigurationList; buildConfigurations = (95687AFB5D9A2A9FA39038F9 /* Debug */, 18D210029CBC7CD338B855CD /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		DD5B959833E219C36151D647 = {isa = XCConfigurationList; buildConfigurations = (3017D911EFCEB27D1DE6A92B /* Debug */, 822050D9AE3C47F54BEE71B8 /* Release */,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+	};
+	rootObject = 4DC844ABCCFC0D132D087C1C /* Project object */;
+}
