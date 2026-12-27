@@ -15,10 +15,25 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
     var sourceURL: String? = nil      // canonical catalogue/provider page
 
     var isLocal: Bool { localFilename != nil }
+    var isVideo: Bool {
+        let exts = ["mp4","mov","m4v","mkv","webm"]
+        if let f = localFilename { return exts.contains((f as NSString).pathExtension.lowercased()) }
+        if let u = streamURL { return exts.contains((u as NSString).pathExtension.lowercased()) }
+        return false
+    }
     var accessLabel: String {
-        if isLocal { return "Local · full" }
+        if isLocal { return isVideo ? "Local video · full" : "Local · full" }
         if youtubeID != nil { return "YouTube · full" }
-        return "30s preview"
+        switch source {
+        case "deezer", "itunes": return "30s preview"
+        case "audius": return "Audius · full"
+        case "archive": return "Archive · full"
+        case "radio": return "Radio · live"
+        case "podcast": return "Podcast · full"
+        case "openverse": return "Openverse · full"
+        case "jamendo": return "Jamendo · full"
+        default: return "Stream · full"
+        }
     }
     var durationText: String {
         guard duration > 0 else { return "" }
@@ -90,4 +105,29 @@ struct Playlist: Identifiable, Codable {
     var id: String = UUID().uuidString
     var name: String
     var trackIDs: [String] = []
+}
+
+
+struct ArtistInfo: Identifiable, Hashable {
+    var id: String          // deezer:<id> or itunes:<id>
+    var name: String
+    var artworkURL: String? = nil
+    var fans: Int = 0
+    var sourceURL: String? = nil
+}
+
+struct AlbumInfo: Identifiable, Hashable {
+    var id: String
+    var title: String
+    var artist: String
+    var artworkURL: String? = nil
+    var year: String = ""
+    var trackCount: Int = 0
+    var recordType: String = "album"   // album | single | ep
+    var sourceURL: String? = nil
+}
+
+enum RepeatMode: String, CaseIterable {
+    case off, all, one
+    var label: String { rawValue.capitalized }
 }
