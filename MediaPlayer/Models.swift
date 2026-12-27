@@ -12,6 +12,7 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
     var localFilename: String? = nil
     var youtubeID: String? = nil
     var magnet: String? = nil
+    var sourceURL: String? = nil      // canonical catalogue/provider page
 
     var isLocal: Bool { localFilename != nil }
     var accessLabel: String {
@@ -25,6 +26,23 @@ struct Track: Identifiable, Codable, Equatable, Hashable {
         return "\(s / 60):\(String(format: "%02d", s % 60))"
     }
     var matchKey: String { "\(artist.lowercased())|\(title.lowercased())" }
+
+    /// Canonical page for "Open in Browser": YouTube watch page when matched,
+    /// else the catalogue/provider page. Generic link only.
+    func canonicalURL(youtubeID override: String? = nil) -> URL? {
+        if let vid = override ?? youtubeID, !vid.isEmpty {
+            return URL(string: "https://www.youtube.com/watch?v=\(vid)")
+        }
+        if let sourceURL, let url = URL(string: sourceURL) { return url }
+        // Derive for tracks stored before sourceURL existed.
+        let parts = id.split(separator: ":", maxSplits: 1)
+        guard parts.count == 2 else { return nil }
+        switch parts[0] {
+        case "deezer": return URL(string: "https://www.deezer.com/track/\(parts[1])")
+        case "itunes": return URL(string: "https://music.apple.com/cz/song/\(parts[1])")
+        default: return nil
+        }
+    }
 }
 
 struct Playlist: Identifiable, Codable {

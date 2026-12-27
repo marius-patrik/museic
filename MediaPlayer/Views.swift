@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import UniformTypeIdentifiers
 
 // MARK: Shared
@@ -68,6 +69,11 @@ struct TrackRow: View {
             }
             Button { showMagnet = true } label: {
                 Label("Attach Magnet…", systemImage: "link")
+            }
+            if let url = track.canonicalURL(youtubeID: track.youtubeID ?? YouTubeMatcher.cached(track)) {
+                Button { UIApplication.shared.open(url) } label: {
+                    Label("Open in Browser", systemImage: "safari")
+                }
             }
             if track.isLocal {
                 Button(role: .destructive) { library.delete(track) } label: {
@@ -363,9 +369,17 @@ struct NowPlayingView: View {
                                 .foregroundStyle(player.repeatOne ? Color.accentColor : .secondary)
                         }
                     }
-                    Button { library.toggleLike(track) } label: {
-                        Image(systemName: library.isLiked(track) ? "heart.fill" : "heart")
-                            .foregroundStyle(library.isLiked(track) ? .pink : .secondary)
+                    HStack(spacing: 32) {
+                        Button { library.toggleLike(track) } label: {
+                            Image(systemName: library.isLiked(track) ? "heart.fill" : "heart")
+                                .foregroundStyle(library.isLiked(track) ? .pink : .secondary)
+                        }
+                        if let url = track.canonicalURL(youtubeID: track.youtubeID ?? YouTubeMatcher.cached(track)) {
+                            Button { UIApplication.shared.open(url) } label: {
+                                Image(systemName: "safari").foregroundStyle(.secondary)
+                            }
+                            .accessibilityLabel("Open in Browser")
+                        }
                     }
                     Spacer()
                 }

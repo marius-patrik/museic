@@ -6,6 +6,7 @@ enum Providers {
     private struct DeezerResponse: Decodable { let data: [DeezerTrack] }
     private struct DeezerTrack: Decodable {
         let id: Int; let title: String; let duration: Int; let preview: String
+        let link: String?
         let artist: Artist; let album: Album
         struct Artist: Decodable { let name: String }
         struct Album: Decodable { let title: String; let cover_medium: String? }
@@ -21,7 +22,8 @@ enum Providers {
         return r.data.map {
             Track(id: "deezer:\($0.id)", title: $0.title, artist: $0.artist.name,
                   album: $0.album.title, artworkURL: $0.album.cover_medium,
-                  duration: Double($0.duration), streamURL: $0.preview, source: "deezer")
+                  duration: Double($0.duration), streamURL: $0.preview, source: "deezer",
+                  sourceURL: $0.link)
         }
     }
 
@@ -32,6 +34,7 @@ enum Providers {
         let trackId: Int; let trackName: String; let artistName: String
         let collectionName: String?; let artworkUrl100: String?
         let previewUrl: String?; let trackTimeMillis: Int?
+        let trackViewUrl: String?
     }
 
     static func searchITunes(_ q: String) async -> [Track] {
@@ -52,7 +55,8 @@ enum Providers {
                   album: $0.collectionName ?? "",
                   artworkURL: $0.artworkUrl100?.replacingOccurrences(of: "100x100", with: "600x600"),
                   duration: Double($0.trackTimeMillis ?? 0) / 1000,
-                  streamURL: $0.previewUrl, source: "itunes")
+                  streamURL: $0.previewUrl, source: "itunes",
+                  sourceURL: $0.trackViewUrl)
         }
     }
 
