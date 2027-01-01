@@ -1,0 +1,25 @@
+{
+  "repo": {
+    "identity": {
+      "owner": "marius-patrik",
+      "repo": "museic",
+      "display_name": "museic",
+      "project_title": "museic",
+      "default_branch": "main",
+      "development_branch": "main"
+    },
+    "upstream": {
+      "repo": "marius-patrik/DarkFactory",
+      "ref": "c477012d39d9fcdbb989c269664bb192dcf1ae3e"
+    },
+    "board": {
+      "global": "Global",
+      "boards": [
+        "Global",
+        "museic"
+      ]
+    }
+  },
+  "docs": {},
+  "providers": {}
+}
